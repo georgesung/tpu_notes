@@ -4,6 +4,8 @@ Hands-on notebooks for learning Google TPU programming with **JAX**, **XLA**, an
 
 ## Notebooks
 
+Each notebook is standalone with outputs and plots saved inline. Click **Open in Colab**, select a **TPU `v5e-1`** runtime (`Runtime → Change runtime type`), and run all cells.
+
 | Notebook | Topics |
 |---|---|
 | [`notebooks/01_hello_tpu.ipynb`](notebooks/01_hello_tpu.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_hello_world/blob/main/notebooks/01_hello_tpu.ipynb) | TPU device inspection, async dispatch (`.block_until_ready()`), `bf16` vs `fp32` `jax.lax.Precision` ladder, 128×128 MXU padding effects, and HBM bandwidth benchmark |
@@ -14,16 +16,28 @@ Hands-on notebooks for learning Google TPU programming with **JAX**, **XLA**, an
 | [`notebooks/06_pallas_flash_attention.ipynb`](notebooks/06_pallas_flash_attention.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_hello_world/blob/main/notebooks/06_pallas_flash_attention.ipynb) | FlashAttention from scratch in Pallas: online softmax + tiled `Q @ K^T @ V` in VMEM (`0.0 MB` temp HBM), `T = 512 → 8192` scaling (up to `6.5×` faster / `124.2 TFLOPS` where Naive OOMs), and causal block skipping (`7.8×` faster) ([`notebooks/06_pallas_flash_attention_v5e1.png`](notebooks/06_pallas_flash_attention_v5e1.png)) |
 | [`notebooks/07_flash_attention_vjp_and_training.ipynb`](notebooks/07_flash_attention_vjp_and_training.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_hello_world/blob/main/notebooks/07_flash_attention_vjp_and_training.ipynb) | FlashAttention-2 backward pass (`dK/dV` + `dQ` Pallas kernels) wired via `jax.custom_vjp`, `>0.99999` grad verification, `4.25×` faster Fwd+Bwd with `64×` less temp HBM at `T=4096`, and end-to-end `T=2048` Transformer training (`1.93×` faster, `2.67×` less HBM) ([`notebooks/07_flash_attention_vjp_and_training_v5e1.png`](notebooks/07_flash_attention_vjp_and_training_v5e1.png)) |
 
-## Quick Colab CLI Workflow
+## Appendix: Driving Colab TPUs from a Local Terminal (`google-colab-cli`)
+
+You do **not** need this to run the notebooks — the **Open in Colab** badges above work directly in the browser.
+
+If you prefer editing code locally (or letting a local coding agent execute scripts on Colab's TPU backend without opening a browser or mounting Google Drive), [`google-colab-cli`](https://github.com/googlecolab/colab-cli) (`colab`) talks directly to Colab's managed Jupyter kernel API over HTTPS/WebSocket:
 
 ```bash
-# Spin up a TPU v5e-1 session
+# 1. Provision an ephemeral TPU v5e-1 runtime and start a Jupyter kernel
 colab new -s tpu-learn --tpu V5E1
 
-# Open in browser attached to the live CLI session
+# 2. Run a local Python script inside the live remote TPU kernel
+colab exec -s tpu-learn -f my_script.py
+
+# 3. Inspect active sessions, hardware type, and remaining compute units
+colab ls
+colab usage
+
+# 4. (Optional) Open the browser Colab UI attached to the same live session
 colab url -s tpu-learn
 
-# Check compute-unit balance & stop when done
-colab usage
+# 5. Terminate the runtime when done so compute-unit burn drops to 0.00/hr
 colab stop -s tpu-learn
 ```
+
+> **Tip:** Because `colab exec` runs inside the live IPython kernel that already holds `/dev/vfio/0`, avoid spawning a second Python kernel (such as `jupyter nbconvert --execute`) on single-chip TPUs; run scripts directly via `colab exec -f`.
