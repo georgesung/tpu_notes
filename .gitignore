@@ -1,0 +1,26 @@
+# Personal journals & notes
+journals/
+
+# AI coding agent / IDE artifacts
+.agent/
+.agents/
+.antigravity/
+.gemini/
+.claude/
+.cursor/
+.vscode/
+.idea/
+
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
