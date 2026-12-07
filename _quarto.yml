@@ -14,7 +14,7 @@ website:
   favicon: favicon.svg
   description: "Hands-on notebooks for learning Google TPU programming with JAX, XLA, and Pallas."
   repo-url: https://github.com/georgesung/tpu_notes
-  repo-actions: [source, issue]
+  repo-actions: [source]
   page-navigation: true
   search: true
 
