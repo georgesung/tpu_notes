@@ -18,6 +18,10 @@ website:
   page-navigation: true
   search: true
 
+  page-footer:
+    left: "© 2026 Jou-ching Sung"
+    right: "[MIT License](https://github.com/georgesung/tpu_notes/blob/main/LICENSE) · [GitHub](https://github.com/georgesung/tpu_notes)"
+
   navbar:
     right:
       - icon: github
