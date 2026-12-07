@@ -1,0 +1,62 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - notebooks/*.ipynb
+
+execute:
+  enabled: false
+
+website:
+  title: "TPU Notes"
+  description: "Hands-on notebooks for learning Google TPU programming with JAX, XLA, and Pallas."
+  repo-url: https://github.com/georgesung/tpu_notes
+  repo-actions: [source, issue]
+  page-navigation: true
+  search: true
+
+  navbar:
+    right:
+      - icon: github
+        href: https://github.com/georgesung/tpu_notes
+        aria-label: GitHub
+
+  sidebar:
+    style: "docked"
+    search: true
+    contents:
+      - text: "Overview"
+        href: index.qmd
+      - section: "Part I — TPU & XLA Foundations"
+        contents:
+          - text: "1. Hello TPU (v5e-1)"
+            href: notebooks/01_hello_tpu.ipynb
+          - text: "2. Hardware Specs & Roofline"
+            href: notebooks/02_tpu_specs_and_roofline.ipynb
+          - text: "3. XLA Fusion & JAX Transforms"
+            href: notebooks/03_xla_fusion_and_transforms.ipynb
+      - section: "Part II — Training & Profiling"
+        contents:
+          - text: "4. Transformer Training & Profiling"
+            href: notebooks/04_transformer_training_and_profiling.ipynb
+      - section: "Part III — Pallas Custom Kernels"
+        contents:
+          - text: "5. Pallas TPU Kernels"
+            href: notebooks/05_pallas_tpu_kernels.ipynb
+          - text: "6. FlashAttention in Pallas"
+            href: notebooks/06_pallas_flash_attention.ipynb
+          - text: "7. FlashAttention Backward & Training"
+            href: notebooks/07_flash_attention_vjp_and_training.ipynb
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    code-copy: true
+    code-overflow: wrap
+    html-math-method: katex

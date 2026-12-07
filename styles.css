@@ -1,0 +1,26 @@
+/* Subtle polish for 💡 insight callout blockquotes */
+blockquote {
+  border-left: 4px solid #f59e0b;
+  background: rgba(245, 158, 11, 0.06);
+  padding: 0.75rem 1rem;
+  border-radius: 0 6px 6px 0;
+  margin: 1rem 0 1.5rem 0;
+}
+
+blockquote p:last-child,
+blockquote ul:last-child {
+  margin-bottom: 0;
+}
+
+/* Keep terminal cell outputs crisp and readable */
+.cell-output-stdout pre {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+}
+
+/* Prevent Colab badges in tables from wrapping awkwardly */
+table td:last-child img {
+  min-width: 110px;
+}
