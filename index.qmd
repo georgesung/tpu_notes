@@ -4,22 +4,31 @@ subtitle: "Hands-on Google TPU programming with JAX, XLA, and Pallas"
 toc: false
 ---
 
-A progressive series of self-contained Jupyter notebooks for learning how Google TPUs work from first principles — starting with basic `bf16` matmuls and roofline intuition on a **`TPU v5e-1`**, all the way to writing custom **Pallas** kernels and a full **FlashAttention-2** forward + backward pass wired into a Transformer training loop.
+A progressive series of self-contained Jupyter notebooks for learning Google TPU programming from first principles — organized into **Acts → Chapters → Quests**, starting with basic `bf16` matmuls and custom **Pallas** FlashAttention-2 kernels on a free **`TPU v5e-1`**, and expanding into pretraining a NanoLLM from scratch, running & fine-tuning open-weight models, and scaling across chips.
 
-Every notebook includes captured **`TPU v5e-1`** outputs, benchmark plots, key-concept primers, and `💡` insights right below the code outputs. You can read them directly here or click **Open in Colab** on any lesson to run it live.
+Every completed quest includes captured **`TPU v5e-1`** outputs, benchmark plots, key-concept primers, and `💡` insights right below the code outputs. You can read them directly here or click **Open in Colab** on any quest to run it live.
 
-## Lessons
+## Campaign Map (Acts)
 
-| Lesson | Topics | Run |
-|---|---|---|
-| [1. Hello TPU (`v5e-1`)](notebooks/01_hello_tpu.ipynb) | TPU device check, async dispatch (`.block_until_ready()`), `bf16` vs. `fp32` precision ladder, 128×128 MXU padding, HBM bandwidth | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/notebooks/01_hello_tpu.ipynb) |
-| [2. Hardware Specs & Roofline](notebooks/02_tpu_specs_and_roofline.ipynb) | Programmatic TPU specs (`get_tpu_info()`), analytical vs. XLA `cost_analysis()` FLOPs/byte, batch-size sweep, measured `v5e-1` Roofline plot | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/notebooks/02_tpu_specs_and_roofline.ipynb) |
-| [3. XLA Fusion & JAX Transforms](notebooks/03_xla_fusion_and_transforms.ipynb) | Eager vs. `@jax.jit` fusion (`5.4×`), HLO & `S(1)` VMEM DMA inspection, static shapes & bucketing, `vmap`, `value_and_grad`, `lax.scan` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/notebooks/03_xla_fusion_and_transforms.ipynb) |
-| [4. Transformer Training & Profiling](notebooks/04_transformer_training_and_profiling.ipynb) | Pure-JAX 6-layer Causal Transformer (`bf16` compute, `fp32` master weights + AdamW), `donate_argnums` HBM savings, `jax.profiler` XPlane trace, MFU scaling | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/notebooks/04_transformer_training_and_profiling.ipynb) |
-| [5. Pallas TPU Kernels](notebooks/05_pallas_tpu_kernels.ipynb) | Custom Pallas kernels (`BlockSpec` + VMEM `Ref`s): fused `Add + SiLU`, 3D-grid tiled MXU matmul tuned to 90% of XLA, single-pass VMEM Row Softmax | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/notebooks/05_pallas_tpu_kernels.ipynb) |
-| [6. FlashAttention in Pallas](notebooks/06_pallas_flash_attention.ipynb) | Online softmax + tiled `Q @ K^T @ V` in VMEM (`0.0 MB` temp HBM), `T = 512 → 8192` scaling (`6.5×` faster / `124.2 TFLOPS` where Naive OOMs), causal block skipping (`7.8×`) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/notebooks/06_pallas_flash_attention.ipynb) |
-| [7. FlashAttention Backward & Training](notebooks/07_flash_attention_vjp_and_training.ipynb) | Two-kernel FlashAttention-2 backward (`dK/dV` + `dQ`) via `jax.custom_vjp`, `4.25×` faster Fwd+Bwd with `64×` less temp HBM, end-to-end `T = 2048` training (`1.93×` faster, `2.67×` less HBM) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/notebooks/07_flash_attention_vjp_and_training.ipynb) |
+| Act | Focus | Target Hardware | Status |
+|---|---|---|---|
+| [**Act I — Foundations**](acts/act1/index.qmd) | TPU hardware specs, roofline, XLA fusion, Transformer profiling, and Pallas FlashAttention-2 (Fwd + Bwd) | Free Colab `TPU v5e-1` | **Complete** (7 Quests) |
+| [**Act II — NanoLLM**](acts/act2/index.qmd) | Building, pretraining on real text, and serving a ~50M–125M LLM with a static KV cache in pure JAX | Free Colab `TPU v5e-1` | Planned (3 Quests) |
+| [**Act III — Open Models**](acts/act3/index.qmd) | Pure-JAX inference, full SFT (`olmicro-275m-base`), `int8` quantization & LoRA (`gemma-4-E2B-it`) | Free Colab `TPU v5e-1` | Planned (4 Quests) |
+| [**Act IV — Scaling Up**](acts/act4/index.qmd) | Multi-chip SPMD sharding (`Mesh` / `shard_map`), `TPU v6e` (Trillium) benchmarks, and `fp8`/`int8` MXU matmuls | Multi-chip `v5e` & `v6e` | Planned (3 Quests) |
+
+## Act I Quests (Live Now)
+
+| Quest | Chapter | Topics | Run |
+|---|---|---|---|
+| [Quest 1: Hello TPU (`v5e-1`)](notebooks/01_hello_tpu.ipynb) | Chapter I | TPU device check, async dispatch, `bf16` vs. `fp32` precision ladder, 128×128 MXU padding, HBM bandwidth | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/notebooks/01_hello_tpu.ipynb) |
+| [Quest 2: Hardware Specs & Roofline](notebooks/02_tpu_specs_and_roofline.ipynb) | Chapter I | `get_tpu_info()`, analytical vs. XLA `cost_analysis()` FLOPs/byte, batch-size sweep, measured `v5e-1` Roofline plot | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/notebooks/02_tpu_specs_and_roofline.ipynb) |
+| [Quest 3: XLA Fusion & JAX Transforms](notebooks/03_xla_fusion_and_transforms.ipynb) | Chapter I | Eager vs. `@jax.jit` fusion (`5.4×`), HLO & `S(1)` VMEM DMA inspection, static shapes & bucketing, `vmap`, `value_and_grad`, `lax.scan` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/notebooks/03_xla_fusion_and_transforms.ipynb) |
+| [Quest 4: Transformer Training & Profiling](notebooks/04_transformer_training_and_profiling.ipynb) | Chapter II | Pure-JAX 6-layer Causal Transformer (`bf16` compute, `fp32` master weights + AdamW), `donate_argnums`, `jax.profiler` XPlane trace, MFU scaling | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/notebooks/04_transformer_training_and_profiling.ipynb) |
+| [Quest 5: Pallas TPU Kernels](notebooks/05_pallas_tpu_kernels.ipynb) | Chapter III | Custom Pallas kernels (`BlockSpec` + VMEM `Ref`s): fused `Add + SiLU`, 3D-grid tiled MXU matmul (90% of XLA), single-pass VMEM Row Softmax | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/notebooks/05_pallas_tpu_kernels.ipynb) |
+| [Quest 6: FlashAttention in Pallas](notebooks/06_pallas_flash_attention.ipynb) | Chapter III | Online softmax + tiled `Q @ K^T @ V` in VMEM (`0.0 MB` temp HBM), `T = 512 → 8192` scaling (`6.5×` faster / `124.2 TFLOPS` where Naive OOMs), causal block skipping (`7.8×`) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/notebooks/06_pallas_flash_attention.ipynb) |
+| [Quest 7: FlashAttention Backward & Training](notebooks/07_flash_attention_vjp_and_training.ipynb) | Chapter III | Two-kernel FlashAttention-2 backward (`dK/dV` + `dQ`) via `jax.custom_vjp`, `4.25×` faster Fwd+Bwd with `64×` less temp HBM, end-to-end `T = 2048` training (`1.93×` faster, `2.67×` less HBM) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/notebooks/07_flash_attention_vjp_and_training.ipynb) |
 
 ## Hardware Reference
 
-All benchmarks in this series were captured on a single Google Colab **`TPU v5e-1`** (`1` TensorCore, `4 × 128×128` MXUs, `128 MiB` VMEM, `17.2 GB` HBM / `15.75 GiB` usable, `820 GB/s` HBM bandwidth, `197 TFLOPS` `bf16`, ridge point `240.2 FLOPs/byte`).
+All Act I benchmarks were captured on a single Google Colab **`TPU v5e-1`** (`1` TensorCore, `4 × 128×128` MXUs, `128 MiB` VMEM, `17.2 GB` HBM / `15.75 GiB` usable, `820 GB/s` HBM bandwidth, `197 TFLOPS` `bf16`, ridge point `240.2 FLOPs/byte`).

@@ -16,13 +16,22 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def discover_sources(root: Path) -> list[Path]:
-    """Read page order from _quarto.yml sidebar, falling back to index.qmd + notebooks/*.ipynb."""
+    """Read page order from _quarto.yml (index.qmd + sidebar items, deduplicated)."""
     quarto_yml = root / "_quarto.yml"
     if quarto_yml.exists():
         text = quarto_yml.read_text(encoding="utf-8")
-        # Extract `href: ...` entries under sidebar in declaration order
-        hrefs = re.findall(r"^\s+href:\s+(\S+\.(?:qmd|ipynb))\s*$", text, flags=re.MULTILINE)
-        paths = [root / h for h in hrefs if (root / h).exists()]
+        # Extract `href: ...` from sidebar section first (if present), prepending index.qmd
+        sidebar_idx = text.find("\n  sidebar:")
+        sidebar_text = text[sidebar_idx:] if sidebar_idx != -1 else text
+        hrefs = re.findall(r"^\s+href:\s+(\S+\.(?:qmd|ipynb))\s*$", sidebar_text, flags=re.MULTILINE)
+        ordered = ["index.qmd", *hrefs]
+        seen: set[Path] = set()
+        paths: list[Path] = []
+        for h in ordered:
+            p = root / h
+            if p.exists() and p not in seen:
+                seen.add(p)
+                paths.append(p)
         if paths:
             return paths
     paths = []

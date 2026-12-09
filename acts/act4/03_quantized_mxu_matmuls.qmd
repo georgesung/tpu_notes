@@ -1,0 +1,14 @@
+---
+title: "Quest 3: FP8 & INT8 MXU Matmuls"
+subtitle: "Act IV · Chapter I — Multi-Chip & Next-Gen Hardware"
+---
+
+::: {.callout-note}
+## Placeholder Quest
+This notebook is planned for **Act IV — Scaling Up** and has not been run on TPU yet.
+:::
+
+### Planned Objectives
+
+- Benchmark native `int8` and `fp8` MXU matrix multiplications against `bf16` on TPU hardware.
+- Measure the effective peak TFLOPS jump, dequantization overhead, and numerical accuracy with per-channel scaling.

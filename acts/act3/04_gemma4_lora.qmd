@@ -1,0 +1,15 @@
+---
+title: "Quest 4: LoRA Fine-Tuning on v5e-1"
+subtitle: "Act III · Chapter II — Gemma 4 E2B (Quant & LoRA)"
+---
+
+::: {.callout-note}
+## Placeholder Quest
+This notebook is planned for **Act III — Open Models** and has not been run on TPU yet.
+:::
+
+### Planned Objectives
+
+- Show why full AdamW fine-tuning of a multi-billion parameter model exceeds `16 GB` HBM — and how **LoRA** solves it.
+- Freeze base weights in `bf16`/`int8` and train `fp32` low-rank adapters with `jax.value_and_grad` + `optax`.
+- Merge trained LoRA weights back into the base checkpoint for zero-overhead inference.

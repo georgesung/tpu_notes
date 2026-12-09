@@ -1,0 +1,15 @@
+---
+title: "Quest 2: Full Fine-Tuning (SFT)"
+subtitle: "Act III · Chapter I — OLMicro-275M (Hybrid)"
+---
+
+::: {.callout-note}
+## Placeholder Quest
+This notebook is planned for **Act III — Open Models** and has not been run on TPU yet.
+:::
+
+### Planned Objectives
+
+- Run full-parameter supervised fine-tuning (SFT) of `olmicro-275m-base` on `TPU v5e-1` (`~4.4 GB` for `bf16` weights + `fp32` master weights + AdamW states, leaving `~11 GB` for activations and long sequences).
+- Compare training throughput of chunkwise Gated DeltaNet layers vs. full-attention layers on TPU MXUs.
+- Evaluate generations before and after SFT.

@@ -1,0 +1,15 @@
+---
+title: "Quest 1: Multi-Chip SPMD Sharding"
+subtitle: "Act IV · Chapter I — Multi-Chip & Next-Gen Hardware"
+---
+
+::: {.callout-note}
+## Placeholder Quest
+This notebook is planned for **Act IV — Scaling Up** and has not been run on TPU yet.
+:::
+
+### Planned Objectives
+
+- Shard model weights and activations across multiple TPU chips with `jax.sharding.Mesh` and `NamedSharding`.
+- Compare Data Parallelism, FSDP (ZeRO-3), and Megatron-style Tensor Parallelism on TPU Inter-Chip Interconnect (ICI).
+- Drop down to explicit `jax.experimental.shard_map` for custom collective communication.

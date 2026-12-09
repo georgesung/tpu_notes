@@ -1,0 +1,22 @@
+---
+title: "Act IV — Scaling Up"
+subtitle: "Multi-chip SPMD sharding, TPU v6e (Trillium), and low-precision MXU kernels"
+toc: false
+---
+
+::: {.callout-note}
+## Coming Soon
+Act IV is currently in planning. Quests below are placeholders outlining the planned notebooks.
+:::
+
+**Target Hardware:** Multi-chip TPU slices (`v5e-4` / `v5e-8`) & `TPU v6e` (Trillium)
+
+Once single-chip `v5e-1` fundamentals, pretraining, and open models are mastered, Act IV explores scaling across multiple TPU chips and newer TPU generations.
+
+## Chapter I — Multi-Chip & Next-Gen Hardware
+
+| Quest | Planned Topics | Status |
+|---|---|---|
+| [Quest 1: Multi-Chip SPMD Sharding](01_spmd_sharding.qmd) | `jax.sharding.Mesh`, `NamedSharding`, FSDP & tensor parallelism, ICI collective communication, and `shard_map` | Planned |
+| [Quest 2: TPU v6e (Trillium) vs. v5e](02_v6e_trillium.qmd) | Benchmarking `v6e-1` (`2 × 256×256` MXUs, `920 TFLOPS`, `1640 GB/s`) head-to-head against our `v5e-1` roofline and Pallas kernels | Planned |
+| [Quest 3: FP8 & INT8 MXU Matmuls](03_quantized_mxu_matmuls.qmd) | Native low-precision MXU matrix multiplications, per-channel scaling, accuracy vs. throughput trade-offs | Planned |

@@ -3,6 +3,7 @@ project:
   output-dir: _site
   render:
     - index.qmd
+    - acts/**/*.qmd
     - notebooks/*.ipynb
 
 execute:
@@ -23,6 +24,17 @@ website:
     right: "[GitHub](https://github.com/georgesung/tpu_notes){target='_blank' rel='noopener'}"
 
   navbar:
+    left:
+      - text: "Overview"
+        href: index.qmd
+      - text: "Act I: Foundations"
+        href: acts/act1/index.qmd
+      - text: "Act II: NanoLLM"
+        href: acts/act2/index.qmd
+      - text: "Act III: Open Models"
+        href: acts/act3/index.qmd
+      - text: "Act IV: Scaling Up"
+        href: acts/act4/index.qmd
     right:
       - icon: github
         href: https://github.com/georgesung/tpu_notes
@@ -30,31 +42,87 @@ website:
         target: _blank
 
   sidebar:
-    style: "docked"
-    search: true
-    contents:
-      - text: "Overview"
-        href: index.qmd
-      - section: "Part I — TPU & XLA Foundations"
-        contents:
-          - text: "1. Hello TPU (v5e-1)"
-            href: notebooks/01_hello_tpu.ipynb
-          - text: "2. Hardware Specs & Roofline"
-            href: notebooks/02_tpu_specs_and_roofline.ipynb
-          - text: "3. XLA Fusion & JAX Transforms"
-            href: notebooks/03_xla_fusion_and_transforms.ipynb
-      - section: "Part II — Training & Profiling"
-        contents:
-          - text: "4. Transformer Training & Profiling"
-            href: notebooks/04_transformer_training_and_profiling.ipynb
-      - section: "Part III — Pallas Custom Kernels"
-        contents:
-          - text: "5. Pallas TPU Kernels"
-            href: notebooks/05_pallas_tpu_kernels.ipynb
-          - text: "6. FlashAttention in Pallas"
-            href: notebooks/06_pallas_flash_attention.ipynb
-          - text: "7. FlashAttention Backward & Training"
-            href: notebooks/07_flash_attention_vjp_and_training.ipynb
+    - id: act1
+      title: "Act I — Foundations"
+      style: "docked"
+      search: true
+      contents:
+        - text: "Act I Overview"
+          href: acts/act1/index.qmd
+        - section: "Chapter I — TPU & XLA Foundations"
+          contents:
+            - text: "Quest 1: Hello TPU (v5e-1)"
+              href: notebooks/01_hello_tpu.ipynb
+            - text: "Quest 2: Hardware Specs & Roofline"
+              href: notebooks/02_tpu_specs_and_roofline.ipynb
+            - text: "Quest 3: XLA Fusion & JAX Transforms"
+              href: notebooks/03_xla_fusion_and_transforms.ipynb
+        - section: "Chapter II — Training & Profiling"
+          contents:
+            - text: "Quest 4: Transformer Training & Profiling"
+              href: notebooks/04_transformer_training_and_profiling.ipynb
+        - section: "Chapter III — Pallas Custom Kernels"
+          contents:
+            - text: "Quest 5: Pallas TPU Kernels"
+              href: notebooks/05_pallas_tpu_kernels.ipynb
+            - text: "Quest 6: FlashAttention in Pallas"
+              href: notebooks/06_pallas_flash_attention.ipynb
+            - text: "Quest 7: FlashAttention Backward & Training"
+              href: notebooks/07_flash_attention_vjp_and_training.ipynb
+
+    - id: act2
+      title: "Act II — NanoLLM"
+      style: "docked"
+      search: true
+      contents:
+        - text: "Act II Overview"
+          href: acts/act2/index.qmd
+        - section: "Chapter I — Architecture & Pretraining"
+          contents:
+            - text: "Quest 1: Modern LLM Architecture"
+              href: acts/act2/01_modern_llm_architecture.qmd
+            - text: "Quest 2: Pretraining on Real Text"
+              href: acts/act2/02_pretraining_nanollm.qmd
+        - section: "Chapter II — Inference Engine"
+          contents:
+            - text: "Quest 3: Static KV Cache & Decoding"
+              href: acts/act2/03_inference_kv_cache.qmd
+
+    - id: act3
+      title: "Act III — Open Models"
+      style: "docked"
+      search: true
+      contents:
+        - text: "Act III Overview"
+          href: acts/act3/index.qmd
+        - section: "Chapter I — OLMicro-275M (Hybrid)"
+          contents:
+            - text: "Quest 1: Loading OLMicro in Pure JAX"
+              href: acts/act3/01_olmicro_pure_jax.qmd
+            - text: "Quest 2: Full Fine-Tuning (SFT)"
+              href: acts/act3/02_olmicro_sft.qmd
+        - section: "Chapter II — Gemma 4 E2B (Quant & LoRA)"
+          contents:
+            - text: "Quest 3: Quantized Inference (int8)"
+              href: acts/act3/03_gemma4_quantized_inference.qmd
+            - text: "Quest 4: LoRA Fine-Tuning on v5e-1"
+              href: acts/act3/04_gemma4_lora.qmd
+
+    - id: act4
+      title: "Act IV — Scaling Up"
+      style: "docked"
+      search: true
+      contents:
+        - text: "Act IV Overview"
+          href: acts/act4/index.qmd
+        - section: "Chapter I — Multi-Chip & Next-Gen Hardware"
+          contents:
+            - text: "Quest 1: Multi-Chip SPMD Sharding"
+              href: acts/act4/01_spmd_sharding.qmd
+            - text: "Quest 2: TPU v6e (Trillium) vs. v5e"
+              href: acts/act4/02_v6e_trillium.qmd
+            - text: "Quest 3: FP8 & INT8 MXU Matmuls"
+              href: acts/act4/03_quantized_mxu_matmuls.qmd
 
 format:
   html:
