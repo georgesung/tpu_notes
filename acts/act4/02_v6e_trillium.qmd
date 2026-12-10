@@ -1,11 +1,11 @@
 ---
-title: "Quest 2: TPU v6e (Trillium) vs. v5e"
-subtitle: "Act IV · Chapter I — Multi-Chip & Next-Gen Hardware"
+title: "2. TPU v6e (Trillium) vs. v5e"
+subtitle: "Scaling Up · Part I — Multi-Chip & Next-Gen Hardware"
 ---
 
 ::: {.callout-note}
-## Placeholder Quest
-This notebook is planned for **Act IV — Scaling Up** and has not been run on TPU yet.
+## Planned Lesson
+This notebook is planned for **Scaling Up** and has not been run on TPU yet.
 :::
 
 ### Planned Objectives

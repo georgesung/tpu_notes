@@ -1,11 +1,11 @@
 ---
-title: "Quest 2: Full Fine-Tuning (SFT)"
-subtitle: "Act III · Chapter I — OLMicro-275M (Hybrid)"
+title: "2. Full Fine-Tuning (SFT)"
+subtitle: "Open Models · Part I — OLMicro-275M (Hybrid)"
 ---
 
 ::: {.callout-note}
-## Placeholder Quest
-This notebook is planned for **Act III — Open Models** and has not been run on TPU yet.
+## Planned Lesson
+This notebook is planned for **Open Models** and has not been run on TPU yet.
 :::
 
 ### Planned Objectives

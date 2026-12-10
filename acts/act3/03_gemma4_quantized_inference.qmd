@@ -1,11 +1,11 @@
 ---
-title: "Quest 3: Quantized Inference (int8)"
-subtitle: "Act III · Chapter II — Gemma 4 E2B (Quant & LoRA)"
+title: "3. Quantized Inference (int8)"
+subtitle: "Open Models · Part II — Gemma 4 E2B (Quant & LoRA)"
 ---
 
 ::: {.callout-note}
-## Placeholder Quest
-This notebook is planned for **Act III — Open Models** and has not been run on TPU yet.
+## Planned Lesson
+This notebook is planned for **Open Models** and has not been run on TPU yet.
 :::
 
 ### Planned Objectives

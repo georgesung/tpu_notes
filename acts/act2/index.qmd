@@ -1,27 +1,27 @@
 ---
-title: "Act II — NanoLLM"
+title: "EpsilonLM"
 subtitle: "Building, pretraining, and serving a small LLM from scratch on TPU v5e-1"
 toc: false
 ---
 
 ::: {.callout-note}
 ## Coming Soon
-Act II is currently in planning. Quests below are placeholders outlining the planned notebooks.
+This track is currently in planning. Lessons below are placeholders outlining the planned notebooks.
 :::
 
 **Target Hardware:** Free Google Colab `TPU v5e-1` (`16 GB` HBM)
 
-In Act II, we put everything from Act I together to go from random weights to a real English-generating ~50M–125M LLM trained and served in pure JAX.
+Here we put everything from Foundations together to go from random weights to a real English-generating ~50M–125M LLM trained and served in pure JAX.
 
-## Chapter I — Architecture & Pretraining
+## Part I — Architecture & Pretraining
 
-| Quest | Planned Topics | Status |
+| Lesson | Planned Topics | Status |
 |---|---|---|
-| [Quest 1: Modern LLM Architecture](01_modern_llm_architecture.qmd) | RMSNorm, RoPE, SwiGLU, Grouped-Query Attention (GQA), tied embeddings, and plugging in our Pallas FlashAttention kernel | Planned |
-| [Quest 2: Pretraining on Real Text](02_pretraining_nanollm.qmd) | Tokenizing & packing TinyStories / FineWeb-Edu, avoiding host-to-TPU input bottlenecks, cosine LR schedule, MFU tracking, and checkpointing | Planned |
+| [1. Modern LLM Architecture](01_modern_llm_architecture.qmd) | RMSNorm, RoPE, SwiGLU, Grouped-Query Attention (GQA), tied embeddings, and plugging in our Pallas FlashAttention kernel | Planned |
+| [2. Pretraining on Real Text](02_pretraining_epsilonlm.qmd) | Tokenizing & packing TinyStories / FineWeb-Edu, avoiding host-to-TPU input bottlenecks, cosine LR schedule, MFU tracking, and checkpointing | Planned |
 
-## Chapter II — Inference Engine
+## Part II — Inference Engine
 
-| Quest | Planned Topics | Status |
+| Lesson | Planned Topics | Status |
 |---|---|---|
-| [Quest 3: Static KV Cache & Decoding](03_inference_kv_cache.qmd) | XLA-friendly static-shape KV cache, prefill vs. decode roofline analysis, temperature / top-p sampling, and live generation | Planned |
+| [3. Static KV Cache & Decoding](03_inference_kv_cache.qmd) | XLA-friendly static-shape KV cache, prefill vs. decode roofline analysis, temperature / top-p sampling, and live generation | Planned |

@@ -1,15 +1,15 @@
 ---
-title: "Quest 1: Modern LLM Architecture"
-subtitle: "Act II · Chapter I — Architecture & Pretraining"
+title: "1. Modern LLM Architecture"
+subtitle: "EpsilonLM · Part I — Architecture & Pretraining"
 ---
 
 ::: {.callout-note}
-## Placeholder Quest
-This notebook is planned for **Act II — NanoLLM** and has not been run on TPU yet.
+## Planned Lesson
+This notebook is planned for **EpsilonLM** and has not been run on TPU yet.
 :::
 
 ### Planned Objectives
 
-- Upgrade Act I's toy Transformer to a modern decoder-only LLM: **RMSNorm**, **RoPE**, **SwiGLU**, **Grouped-Query Attention (GQA)**, and tied embeddings.
+- Upgrade Foundations' toy Transformer to a modern decoder-only LLM: **RMSNorm**, **RoPE**, **SwiGLU**, **Grouped-Query Attention (GQA)**, and tied embeddings.
 - Keep all projection and head dimensions aligned to TPU `128×128` MXU multiples.
-- Wire in our custom Pallas FlashAttention-2 kernel from Act I and verify forward/backward numerical parity.
+- Wire in our custom Pallas FlashAttention-2 kernel from Foundations and verify forward/backward numerical parity.

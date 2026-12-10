@@ -1,28 +1,28 @@
 ---
-title: "Act III — Open Models"
+title: "Open Models"
 subtitle: "Running and fine-tuning real Hugging Face LLMs (OLMicro-275M & Gemma 4 E2B) on TPU v5e-1"
 toc: false
 ---
 
 ::: {.callout-note}
 ## Coming Soon
-Act III is currently in planning. Quests below are placeholders outlining the planned notebooks.
+This track is currently in planning. Lessons below are placeholders outlining the planned notebooks.
 :::
 
 **Target Hardware:** Free Google Colab `TPU v5e-1` (`16 GB` HBM)
 
-In Act III, we load real open-weight checkpoints from Hugging Face directly into pure JAX — exploring hybrid recurrent/attention inference, full fine-tuning, weight-only quantization, and LoRA within a `16 GB` HBM budget.
+Here we load real open-weight checkpoints from Hugging Face directly into pure JAX — exploring hybrid recurrent/attention inference, full fine-tuning, weight-only quantization, and LoRA within a `16 GB` HBM budget.
 
-## Chapter I — OLMicro-275M (Hybrid Recurrent + Attention)
+## Part I — OLMicro-275M (Hybrid Recurrent + Attention)
 
-| Quest | Planned Topics | Status |
+| Lesson | Planned Topics | Status |
 |---|---|---|
-| [Quest 1: Loading OLMicro in Pure JAX](01_olmicro_pure_jax.qmd) | Loading `allenai/olmicro-275m-base` safetensors into JAX, implementing 4:1 Gated DeltaNet + Full Attention, verifying numerical parity | Planned |
-| [Quest 2: Full Fine-Tuning (SFT)](02_olmicro_sft.qmd) | Full AdamW SFT of all 275M parameters (`~4.4 GB` states on `v5e-1`), hybrid training throughput, and before/after eval | Planned |
+| [1. Loading OLMicro in Pure JAX](01_olmicro_pure_jax.qmd) | Loading `allenai/olmicro-275m-base` safetensors into JAX, implementing 4:1 Gated DeltaNet + Full Attention, verifying numerical parity | Planned |
+| [2. Full Fine-Tuning (SFT)](02_olmicro_sft.qmd) | Full AdamW SFT of all 275M parameters (`~4.4 GB` states on `v5e-1`), hybrid training throughput, and before/after eval | Planned |
 
-## Chapter II — Gemma 4 E2B (Quantization & LoRA)
+## Part II — Gemma 4 E2B (Quantization & LoRA)
 
-| Quest | Planned Topics | Status |
+| Lesson | Planned Topics | Status |
 |---|---|---|
-| [Quest 3: Quantized Inference (`int8`)](03_gemma4_quantized_inference.qmd) | Loading `google/gemma-4-E2B-it` text backbone, sliding-window + global KV cache, and `bf16` → `int8` weight-only quantization for faster decode | Planned |
-| [Quest 4: LoRA Fine-Tuning on `v5e-1`](04_gemma4_lora.qmd) | Freezing base weights inside `16 GB` HBM and training `fp32` LoRA adapters on a custom task | Planned |
+| [3. Quantized Inference (`int8`)](03_gemma4_quantized_inference.qmd) | Loading `google/gemma-4-E2B-it` text backbone, sliding-window + global KV cache, and `bf16` → `int8` weight-only quantization for faster decode | Planned |
+| [4. LoRA Fine-Tuning on `v5e-1`](04_gemma4_lora.qmd) | Freezing base weights inside `16 GB` HBM and training `fp32` LoRA adapters on a custom task | Planned |
