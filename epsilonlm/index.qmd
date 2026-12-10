@@ -1,31 +1,26 @@
 ---
 title: "EpsilonLM"
-subtitle: "Building, pretraining, and serving a small LLM from scratch on TPU v5e-1"
+subtitle: "Building, pretraining, and serving a 63.5M LLM from scratch on TPU v5e-1"
 toc: false
 ---
 
-::: {.callout-note}
-## Coming Soon
-This track is currently in planning. Lessons below are placeholders outlining the planned notebooks.
-:::
-
 **Target Hardware:** Free Google Colab `TPU v5e-1` (`16 GB` HBM)
 
-Here we put everything from Foundations together to go from random weights to a real English-generating ~50M–125M LLM trained and served in pure JAX.
+Here we put everything from Foundations together to go from random weights to a real English-generating **`63.5M`-parameter LLM** (`d=512, L=12, Hq=4, Hkv=2, D=128, d_ff=1536, V=50304`) pretrained on `TinyStories` in `97.6 seconds` and served with a static-shape KV cache in pure JAX.
 
 ## Part I — Architecture & Pretraining
 
-| Lesson | Planned Topics | Status |
+| Lesson | Topics | Run |
 |---|---|---|
-| [1. Modern LLM Architecture](01_modern_llm_architecture.qmd) | RMSNorm, RoPE, SwiGLU, Grouped-Query Attention (GQA), tied embeddings, and plugging in our Pallas FlashAttention kernel | Planned |
-| [2. Pretraining on Real Text](02_pretraining_epsilonlm.qmd) | Tokenizing & packing TinyStories / FineWeb-Edu, avoiding host-to-TPU input bottlenecks, cosine LR schedule, MFU tracking, and checkpointing | Planned |
+| [1. Modern LLM Architecture](01_modern_llm_architecture.ipynb) | RMSNorm, RoPE, SwiGLU, GQA (`H_q=4, H_kv=2`), tied MXU-aligned embeddings (`50,304`), Pallas FlashAttention-2 + GQA gradient parity (`> 0.99999`), and `T = 512 → 2048` scaling (`1.38×` faster, flat `9.6 GB` temp HBM) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/epsilonlm/01_modern_llm_architecture.ipynb) |
+| [2. Pretraining on Real Text](02_pretraining_epsilonlm.ipynb) | Zero-padding `TinyStories` packing (`17M` tokens in `10.1s`), 40-step `jax.lax.scan` chunks (`167k tok/s`, `34.0%` MFU), cosine LR + grad clipping, val loss `10.83 → 1.70` in `97.6s`, and checkpoint export | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/epsilonlm/02_pretraining_epsilonlm.ipynb) |
 
-: {tbl-colwidths="[30,58,12]"}
+: {tbl-colwidths="[30,56,14]"}
 
 ## Part II — Inference Engine
 
-| Lesson | Planned Topics | Status |
+| Lesson | Topics | Run |
 |---|---|---|
-| [3. Static KV Cache & Decoding](03_inference_kv_cache.qmd) | XLA-friendly static-shape KV cache, prefill vs. decode roofline analysis, temperature / top-p sampling, and live generation | Planned |
+| [3. Static KV Cache & Decoding](03_inference_kv_cache.ipynb) | XLA-friendly static-shape KV cache (`lax.dynamic_update_slice`), exact logit parity, prefill (`319k tok/s`) vs. decode (`0.73 ms` @ `B=1` → `9,806 tok/s` @ `B=16`) roofline, GQA `2×` KV savings, and live top-p story generation | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/epsilonlm/03_inference_kv_cache.ipynb) |
 
-: {tbl-colwidths="[30,58,12]"}
+: {tbl-colwidths="[30,56,14]"}

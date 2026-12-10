@@ -5,7 +5,9 @@ project:
     - index.qmd
     - foundations/*.qmd
     - epsilonlm/*.qmd
+    - epsilonlm/*.ipynb
     - open-models/*.qmd
+    - open-models/*.ipynb
     - scaling-up/*.qmd
     - notebooks/*.ipynb
 
@@ -84,13 +86,13 @@ website:
         - section: "Part I — Architecture & Pretraining"
           contents:
             - text: "1. Modern LLM Architecture"
-              href: epsilonlm/01_modern_llm_architecture.qmd
+              href: epsilonlm/01_modern_llm_architecture.ipynb
             - text: "2. Pretraining on Real Text"
-              href: epsilonlm/02_pretraining_epsilonlm.qmd
+              href: epsilonlm/02_pretraining_epsilonlm.ipynb
         - section: "Part II — Inference Engine"
           contents:
             - text: "3. Static KV Cache & Decoding"
-              href: epsilonlm/03_inference_kv_cache.qmd
+              href: epsilonlm/03_inference_kv_cache.ipynb
 
     - id: open-models
       title: "Open Models"
@@ -102,15 +104,15 @@ website:
         - section: "Part I — OLMicro-275M (Hybrid)"
           contents:
             - text: "1. Loading OLMicro in Pure JAX"
-              href: open-models/01_olmicro_pure_jax.qmd
+              href: open-models/01_olmicro_pure_jax.ipynb
             - text: "2. Full Fine-Tuning (SFT)"
-              href: open-models/02_olmicro_sft.qmd
+              href: open-models/02_olmicro_sft.ipynb
         - section: "Part II — Gemma 4 E2B (Quant & LoRA)"
           contents:
             - text: "3. Quantized Inference (int8)"
-              href: open-models/03_gemma4_quantized_inference.qmd
+              href: open-models/03_gemma4_quantized_inference.ipynb
             - text: "4. LoRA Fine-Tuning on v5e-1"
-              href: open-models/04_gemma4_lora.qmd
+              href: open-models/04_gemma4_lora.ipynb
 
     - id: scaling-up
       title: "Scaling Up"

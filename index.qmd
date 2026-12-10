@@ -13,8 +13,8 @@ Every completed lesson includes captured **`TPU v5e-1`** outputs, benchmark plot
 | Track | Focus | Target Hardware | Status |
 |---|---|---|---|
 | [**Foundations**](foundations/index.qmd) | TPU hardware specs, roofline, XLA fusion, Transformer profiling, and Pallas FlashAttention-2 (Fwd + Bwd) | Free Colab `TPU v5e-1` | **Complete** (7 lessons) |
-| [**EpsilonLM**](epsilonlm/index.qmd) | Building, pretraining on real text, and serving a ~50M–125M LLM with a static KV cache in pure JAX | Free Colab `TPU v5e-1` | Planned (3 lessons) |
-| [**Open Models**](open-models/index.qmd) | Pure-JAX inference, full SFT (`olmicro-275m-base`), `int8` quantization & LoRA (`gemma-4-E2B-it`) | Free Colab `TPU v5e-1` | Planned (4 lessons) |
+| [**EpsilonLM**](epsilonlm/index.qmd) | Building, pretraining on real text (`TinyStories`), and serving a `63.5M` LLM with a static KV cache in pure JAX | Free Colab `TPU v5e-1` | **Complete** (3 lessons) |
+| [**Open Models**](open-models/index.qmd) | Pure-JAX inference, full SFT (`olmicro-275m-base`), `int8` quantization & QLoRA (`gemma-4-E2B-it`) | Free Colab `TPU v5e-1` | **Complete** (4 lessons) |
 | [**Scaling Up**](scaling-up/index.qmd) | Multi-chip SPMD sharding (`Mesh` / `shard_map`), `TPU v6e` (Trillium) benchmarks, and `fp8`/`int8` MXU matmuls | Multi-chip `v5e` & `v6e` | Planned (3 lessons) |
 
 : {tbl-colwidths="[16,46,22,16]"}
@@ -35,4 +35,4 @@ Every completed lesson includes captured **`TPU v5e-1`** outputs, benchmark plot
 
 ## Hardware Reference
 
-All Foundations benchmarks were captured on a single Google Colab **`TPU v5e-1`** (`1` TensorCore, `4 × 128×128` MXUs, `128 MiB` VMEM, `17.2 GB` HBM / `15.75 GiB` usable, `820 GB/s` HBM bandwidth, `197 TFLOPS` `bf16`, ridge point `240.2 FLOPs/byte`).
+All completed benchmarks across Foundations, EpsilonLM, and Open Models were captured on a single Google Colab **`TPU v5e-1`** (`1` TensorCore, `4 × 128×128` MXUs, `128 MiB` VMEM, `17.2 GB` HBM / `15.75 GiB` usable, `820 GB/s` HBM bandwidth, `197 TFLOPS` `bf16`, ridge point `240.2 FLOPs/byte`).
