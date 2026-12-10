@@ -1,19 +1,19 @@
 ---
 title: "Open Models"
-subtitle: "Running and fine-tuning real Hugging Face LLMs (OLMicro-275M & Gemma 4 E2B) on TPU v5e-1"
+subtitle: "Pure-JAX inference, SFT, quantization, and QLoRA for OLMicro-275M & Gemma 4 E2B on TPU v5e-1"
 toc: false
 ---
 
 **Target Hardware:** Free Google Colab `TPU v5e-1` (`16 GB` HBM)
 
-Here we load real open-weight checkpoints from Hugging Face directly into pure JAX — exploring 4:1 hybrid recurrent/attention inference, chunkwise parallel full fine-tuning, weight-only `int8` quantization, and `int8` QLoRA within a `16 GB` HBM budget.
+Here we work with modern open-model architectures directly in pure JAX — loading and fine-tuning the real ungated **`allenai/olmicro-275m-base`** checkpoint (`safetensors`) in Part I, and benchmarking architecture-matched **`Gemma 4 E2B`** `int8` quantization, sliding-window KV caching, and `int8` QLoRA (standalone, no gated HF token required) in Part II.
 
 ## Part I — OLMicro-275M (Hybrid Recurrent + Attention)
 
 | Lesson | Topics | Run |
 |---|---|---|
-| [1. Loading OLMicro in Pure JAX](01_olmicro_pure_jax.ipynb) | Loading `allenai/olmicro-275m-base` (`192` tensors, `525.5 MB` `bf16`) straight from `safetensors`, exact Gated DeltaNet write/recall/overwrite, and `4.71×` KV-cache savings (`2.83×` faster decode) at `T = 8,192` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/open-models/01_olmicro_pure_jax.ipynb) |
-| [2. Full Fine-Tuning (SFT)](02_olmicro_sft.ipynb) | Chunkwise parallel (`C = 64`) linear attention (`15.2×` faster than sequential scan, `2.92×` faster than full attention), assistant-only SFT loss masking, and full-parameter AdamW in `7.15 GB` peak HBM (`82k tok/s`) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/open-models/02_olmicro_sft.ipynb) |
+| [1. Loading OLMicro in Pure JAX](01_olmicro_pure_jax.ipynb) | Loading `allenai/olmicro-275m-base` (`192` tensors, `525.5 MB` `bf16`) straight from `safetensors`, full 10-layer pure-JAX forward pass & live generation (`0.99999` recurrent-vs-chunkwise parity), and `4.71×` KV-cache savings (`4.13×` faster decode) at `T = 8,192` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/open-models/01_olmicro_pure_jax.ipynb) |
+| [2. Full Fine-Tuning (SFT)](02_olmicro_sft.ipynb) | Chunkwise parallel (`C = 64`) linear attention (`15.0×` faster than sequential scan, `3.16×` faster than full attention), assistant-only SFT loss masking, and real `275.49M` full-parameter AdamW SFT in `4.66 GB` peak HBM (`20.7k tok/s`) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/open-models/02_olmicro_sft.ipynb) |
 
 : {tbl-colwidths="[30,56,14]"}
 
