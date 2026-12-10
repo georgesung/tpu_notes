@@ -42,3 +42,20 @@ li code,
 td code {
   white-space: nowrap;
 }
+
+/* Open in Colab badge under "View source" in the right TOC sidebar */
+.toc-actions li.colab-action-item {
+  margin-top: 0.45rem;
+}
+
+.toc-actions a.colab-action {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+}
+
+.toc-actions a.colab-action img {
+  display: block;
+  height: 20px;
+  width: auto;
+}

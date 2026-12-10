@@ -32,8 +32,6 @@ website:
 
   navbar:
     left:
-      - text: "Overview"
-        href: index.qmd
       - text: "Foundations"
         href: foundations/index.qmd
       - text: "EpsilonLM"
@@ -148,10 +146,29 @@ format:
     include-after-body:
       text: |
         <script>
-        document.querySelectorAll('a[href^="http"]').forEach(a => {
-          if (a.hostname !== window.location.hostname) {
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
+        (function() {
+          const tocActionsList = document.querySelector('.toc-actions ul');
+          const sourceLink = tocActionsList && tocActionsList.querySelector('a.toc-action[href$=".ipynb"]');
+          if (sourceLink && sourceLink.href.startsWith('https://github.com/')) {
+            const colabUrl = sourceLink.href.replace('https://github.com/', 'https://colab.research.google.com/github/');
+            const li = document.createElement('li');
+            li.className = 'colab-action-item';
+            const a = document.createElement('a');
+            a.href = colabUrl;
+            a.className = 'toc-action colab-action';
+            a.setAttribute('aria-label', 'Open in Colab');
+            const img = document.createElement('img');
+            img.src = 'https://colab.research.google.com/assets/colab-badge.svg';
+            img.alt = 'Open in Colab';
+            a.appendChild(img);
+            li.appendChild(a);
+            tocActionsList.appendChild(li);
           }
-        });
+          document.querySelectorAll('a[href^="http"]').forEach(a => {
+            if (a.hostname !== window.location.hostname) {
+              a.target = "_blank";
+              a.rel = "noopener noreferrer";
+            }
+          });
+        })();
         </script>
