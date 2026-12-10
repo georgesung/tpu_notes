@@ -15,6 +15,7 @@ execute:
 website:
   title: "TPU Notes"
   site-url: https://tpu-notes.georgesung.com
+  google-analytics: "G-JBMPXGG0W6"
   favicon: favicon.svg
   description: "Hands-on notebooks for learning Google TPU programming with JAX, XLA, and Pallas."
   repo-url: https://github.com/georgesung/tpu_notes
