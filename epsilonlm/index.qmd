@@ -20,8 +20,12 @@ Here we put everything from Foundations together to go from random weights to a 
 | [1. Modern LLM Architecture](01_modern_llm_architecture.qmd) | RMSNorm, RoPE, SwiGLU, Grouped-Query Attention (GQA), tied embeddings, and plugging in our Pallas FlashAttention kernel | Planned |
 | [2. Pretraining on Real Text](02_pretraining_epsilonlm.qmd) | Tokenizing & packing TinyStories / FineWeb-Edu, avoiding host-to-TPU input bottlenecks, cosine LR schedule, MFU tracking, and checkpointing | Planned |
 
+: {tbl-colwidths="[30,58,12]"}
+
 ## Part II — Inference Engine
 
 | Lesson | Planned Topics | Status |
 |---|---|---|
 | [3. Static KV Cache & Decoding](03_inference_kv_cache.qmd) | XLA-friendly static-shape KV cache, prefill vs. decode roofline analysis, temperature / top-p sampling, and live generation | Planned |
+
+: {tbl-colwidths="[30,58,12]"}

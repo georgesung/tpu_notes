@@ -20,9 +20,13 @@ Here we load real open-weight checkpoints from Hugging Face directly into pure J
 | [1. Loading OLMicro in Pure JAX](01_olmicro_pure_jax.qmd) | Loading `allenai/olmicro-275m-base` safetensors into JAX, implementing 4:1 Gated DeltaNet + Full Attention, verifying numerical parity | Planned |
 | [2. Full Fine-Tuning (SFT)](02_olmicro_sft.qmd) | Full AdamW SFT of all 275M parameters (`~4.4 GB` states on `v5e-1`), hybrid training throughput, and before/after eval | Planned |
 
+: {tbl-colwidths="[30,58,12]"}
+
 ## Part II — Gemma 4 E2B (Quantization & LoRA)
 
 | Lesson | Planned Topics | Status |
 |---|---|---|
 | [3. Quantized Inference (`int8`)](03_gemma4_quantized_inference.qmd) | Loading `google/gemma-4-E2B-it` text backbone, sliding-window + global KV cache, and `bf16` → `int8` weight-only quantization for faster decode | Planned |
 | [4. LoRA Fine-Tuning on `v5e-1`](04_gemma4_lora.qmd) | Freezing base weights inside `16 GB` HBM and training `fp32` LoRA adapters on a custom task | Planned |
+
+: {tbl-colwidths="[30,58,12]"}

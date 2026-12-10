@@ -20,3 +20,5 @@ Once single-chip `v5e-1` fundamentals, pretraining, and open models are mastered
 | [1. Multi-Chip SPMD Sharding](01_spmd_sharding.qmd) | `jax.sharding.Mesh`, `NamedSharding`, FSDP & tensor parallelism, ICI collective communication, and `shard_map` | Planned |
 | [2. TPU v6e (Trillium) vs. v5e](02_v6e_trillium.qmd) | Benchmarking `v6e-1` (`2 × 256×256` MXUs, `920 TFLOPS`, `1640 GB/s`) head-to-head against our `v5e-1` roofline and Pallas kernels | Planned |
 | [3. FP8 & INT8 MXU Matmuls](03_quantized_mxu_matmuls.qmd) | Native low-precision MXU matrix multiplications, per-channel scaling, accuracy vs. throughput trade-offs | Planned |
+
+: {tbl-colwidths="[30,58,12]"}

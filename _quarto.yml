@@ -3,7 +3,10 @@ project:
   output-dir: _site
   render:
     - index.qmd
-    - acts/**/*.qmd
+    - foundations/*.qmd
+    - epsilonlm/*.qmd
+    - open-models/*.qmd
+    - scaling-up/*.qmd
     - notebooks/*.ipynb
 
 execute:
@@ -28,13 +31,13 @@ website:
       - text: "Overview"
         href: index.qmd
       - text: "Foundations"
-        href: acts/act1/index.qmd
+        href: foundations/index.qmd
       - text: "EpsilonLM"
-        href: acts/act2/index.qmd
+        href: epsilonlm/index.qmd
       - text: "Open Models"
-        href: acts/act3/index.qmd
+        href: open-models/index.qmd
       - text: "Scaling Up"
-        href: acts/act4/index.qmd
+        href: scaling-up/index.qmd
     right:
       - icon: github
         href: https://github.com/georgesung/tpu_notes
@@ -48,7 +51,7 @@ website:
       search: true
       contents:
         - text: "Overview"
-          href: acts/act1/index.qmd
+          href: foundations/index.qmd
         - section: "Part I — TPU & XLA Foundations"
           contents:
             - text: "1. Hello TPU (v5e-1)"
@@ -76,17 +79,17 @@ website:
       search: true
       contents:
         - text: "Overview"
-          href: acts/act2/index.qmd
+          href: epsilonlm/index.qmd
         - section: "Part I — Architecture & Pretraining"
           contents:
             - text: "1. Modern LLM Architecture"
-              href: acts/act2/01_modern_llm_architecture.qmd
+              href: epsilonlm/01_modern_llm_architecture.qmd
             - text: "2. Pretraining on Real Text"
-              href: acts/act2/02_pretraining_epsilonlm.qmd
+              href: epsilonlm/02_pretraining_epsilonlm.qmd
         - section: "Part II — Inference Engine"
           contents:
             - text: "3. Static KV Cache & Decoding"
-              href: acts/act2/03_inference_kv_cache.qmd
+              href: epsilonlm/03_inference_kv_cache.qmd
 
     - id: open-models
       title: "Open Models"
@@ -94,19 +97,19 @@ website:
       search: true
       contents:
         - text: "Overview"
-          href: acts/act3/index.qmd
+          href: open-models/index.qmd
         - section: "Part I — OLMicro-275M (Hybrid)"
           contents:
             - text: "1. Loading OLMicro in Pure JAX"
-              href: acts/act3/01_olmicro_pure_jax.qmd
+              href: open-models/01_olmicro_pure_jax.qmd
             - text: "2. Full Fine-Tuning (SFT)"
-              href: acts/act3/02_olmicro_sft.qmd
+              href: open-models/02_olmicro_sft.qmd
         - section: "Part II — Gemma 4 E2B (Quant & LoRA)"
           contents:
             - text: "3. Quantized Inference (int8)"
-              href: acts/act3/03_gemma4_quantized_inference.qmd
+              href: open-models/03_gemma4_quantized_inference.qmd
             - text: "4. LoRA Fine-Tuning on v5e-1"
-              href: acts/act3/04_gemma4_lora.qmd
+              href: open-models/04_gemma4_lora.qmd
 
     - id: scaling-up
       title: "Scaling Up"
@@ -114,21 +117,23 @@ website:
       search: true
       contents:
         - text: "Overview"
-          href: acts/act4/index.qmd
+          href: scaling-up/index.qmd
         - section: "Part I — Multi-Chip & Next-Gen Hardware"
           contents:
             - text: "1. Multi-Chip SPMD Sharding"
-              href: acts/act4/01_spmd_sharding.qmd
+              href: scaling-up/01_spmd_sharding.qmd
             - text: "2. TPU v6e (Trillium) vs. v5e"
-              href: acts/act4/02_v6e_trillium.qmd
+              href: scaling-up/02_v6e_trillium.qmd
             - text: "3. FP8 & INT8 MXU Matmuls"
-              href: acts/act4/03_quantized_mxu_matmuls.qmd
+              href: scaling-up/03_quantized_mxu_matmuls.qmd
 
 format:
   html:
     theme:
       light: cosmo
       dark: darkly
+    grid:
+      body-width: 1050px
     css: styles.css
     toc: true
     toc-depth: 3

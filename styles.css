@@ -20,7 +20,25 @@ blockquote ul:last-child {
   border-radius: 6px;
 }
 
-/* Prevent Colab badges in tables from wrapping awkwardly */
-table td:last-child img {
+/* Keep tables clean and prevent mid-word or badge wrapping */
+table.table td,
+table.table th {
+  overflow-wrap: normal;
+  word-break: normal;
+  vertical-align: top;
+}
+
+table.table td:last-child {
+  white-space: nowrap;
+}
+
+table.table td:last-child img {
   min-width: 110px;
+}
+
+/* Prevent short inline code tokens (e.g. TPU v5e-1) from splitting at hyphens */
+p code,
+li code,
+td code {
+  white-space: nowrap;
 }
