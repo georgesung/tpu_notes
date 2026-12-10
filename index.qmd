@@ -15,7 +15,7 @@ Every completed lesson includes captured **`TPU v5e-1`** outputs, benchmark plot
 | [**Foundations**](foundations/index.qmd) | TPU hardware specs, roofline, XLA fusion, Transformer profiling, and Pallas FlashAttention-2 (Fwd + Bwd) | Free Colab `TPU v5e-1` | **Complete** (7 lessons) |
 | [**EpsilonLM**](epsilonlm/index.qmd) | Building, pretraining on real text (`TinyStories`), and serving a `63.5M` LLM with a static KV cache in pure JAX | Free Colab `TPU v5e-1` | **Complete** (3 lessons) |
 | [**Open Models**](open-models/index.qmd) | Pure-JAX inference, full SFT (`olmicro-275m-base`), `int8` quantization & QLoRA (`gemma-4-E2B-it`) | Free Colab `TPU v5e-1` | **Complete** (4 lessons) |
-| [**Scaling Up**](scaling-up/index.qmd) | Multi-chip SPMD sharding (`Mesh` / `shard_map`), `TPU v6e` (Trillium) benchmarks, and `fp8`/`int8` MXU matmuls | Multi-chip `v5e` & `v6e` | **2/3 Live** (`v6e-1`) |
+| [**Scaling Up**](scaling-up/index.qmd) | Multi-chip SPMD sharding (`Mesh` / `shard_map`), `TPU v6e` (Trillium) benchmarks, and `fp8`/`int8` MXU matmuls | `TPU v6e-1` & `v6e-4` | **Complete** (3 lessons) |
 
 : {tbl-colwidths="[16,46,22,16]"}
 

@@ -4,15 +4,15 @@ subtitle: "Multi-chip SPMD sharding, TPU v6e (Trillium), and low-precision MXU k
 toc: false
 ---
 
-**Target Hardware:** `TPU v6e-1` (Trillium) & Multi-chip TPU slices (`v5e-4` / `v5e-8`)
+**Target Hardware:** `TPU v6e-1` & `TPU v6e-4` (Trillium)
 
-Once single-chip `v5e-1` fundamentals, pretraining, and open models are mastered, this track steps up to **6th-generation `TPU v6e` (Trillium)** (`2 × 256×256` MXUs, `32 GB` HBM, `918 TFLOPS` `bf16`), native 8-bit MXU matmuls, and multi-chip SPMD sharding.
+Once single-chip `v5e-1` fundamentals, pretraining, and open models are mastered, this track steps up to **6th-generation `TPU v6e` (Trillium)** (`2 × 256×256` MXUs, `32 GB` HBM/chip, `918 TFLOPS` `bf16`), native 8-bit MXU matmuls, and **4-chip SPMD sharding** (`125 GiB` HBM, `2.55 PFLOPS` live!).
 
 ## Part I — Multi-Chip & Next-Gen Hardware
 
-| Lesson | Topics | Run / Status |
+| Lesson | Topics | Run |
 |---|---|---|
-| [1. Multi-Chip SPMD Sharding](01_spmd_sharding.qmd) | `jax.sharding.Mesh`, `NamedSharding`, FSDP & tensor parallelism, ICI collective communication, and `shard_map` | Planned |
+| [1. Multi-Chip SPMD Sharding](01_spmd_sharding.ipynb) | Live 4-chip `TPU v6e-4` (`125 GiB` HBM): ICI `all-reduce` (`54 GB/s`) & `all-gather` (`72.5 GB/s`), DP (`2.55 PFLOPS`, `3.47×`) vs. FSDP (`4×` less HBM) vs. Megatron TP, and explicit `shard_map` (`33%` faster than GSPMD) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/scaling-up/01_spmd_sharding.ipynb) |
 | [2. TPU v6e (Trillium) vs. v5e](02_v6e_trillium.ipynb) | Live `v6e-1` vs. `v5e-1` Roofline (`1,199 GB/s` HBM, `588.7 TFLOPS` `bf16`, ridge shift `240 → 574 FLOPs/byte`), `256`-alignment step, and `3.06×` Pallas FlashAttention speedup via `bq=512` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/scaling-up/02_v6e_trillium.ipynb) |
 | [3. FP8 & INT8 MXU Matmuls](03_quantized_mxu_matmuls.ipynb) | Native `int8` (`894.3 TOPS`, `1.47×` vs `bf16`) vs. `fp8_e5m2` (`639.4 TOPS`) vs. `fp8_e4m3fn` on Trillium, dynamic `W8A8` overhead (`M = 64 → 8192`), and `1×–50×` outlier accuracy crossover | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/scaling-up/03_quantized_mxu_matmuls.ipynb) |
 

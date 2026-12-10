@@ -125,7 +125,7 @@ website:
         - section: "Part I — Multi-Chip & Next-Gen Hardware"
           contents:
             - text: "1. Multi-Chip SPMD Sharding"
-              href: scaling-up/01_spmd_sharding.qmd
+              href: scaling-up/01_spmd_sharding.ipynb
             - text: "2. TPU v6e (Trillium) vs. v5e"
               href: scaling-up/02_v6e_trillium.ipynb
             - text: "3. FP8 & INT8 MXU Matmuls"
