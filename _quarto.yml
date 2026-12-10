@@ -9,6 +9,7 @@ project:
     - open-models/*.qmd
     - open-models/*.ipynb
     - scaling-up/*.qmd
+    - scaling-up/*.ipynb
     - notebooks/*.ipynb
 
 execute:
@@ -126,9 +127,9 @@ website:
             - text: "1. Multi-Chip SPMD Sharding"
               href: scaling-up/01_spmd_sharding.qmd
             - text: "2. TPU v6e (Trillium) vs. v5e"
-              href: scaling-up/02_v6e_trillium.qmd
+              href: scaling-up/02_v6e_trillium.ipynb
             - text: "3. FP8 & INT8 MXU Matmuls"
-              href: scaling-up/03_quantized_mxu_matmuls.qmd
+              href: scaling-up/03_quantized_mxu_matmuls.ipynb
 
 format:
   html:
