@@ -27,8 +27,8 @@ jobs:
       - name: Render Quarto site
         run: quarto render
 
-      - name: Export combined Markdown
-        run: python3 scripts/export_markdown.py -o _site/tpu_notes.md
+      - name: Export combined Markdown and structured ZIP
+        run: python3 scripts/export_markdown.py -o _site/tpu_notes.md --zip _site/tpu_notes.zip
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

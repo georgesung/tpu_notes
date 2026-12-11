@@ -25,6 +25,7 @@ venv/
 _site/
 .quarto/
 tpu_notes.md
+tpu_notes.zip
 
 # OS files
 .DS_Store
