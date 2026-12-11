@@ -35,4 +35,4 @@ Every completed lesson includes captured **`TPU v5e-1`** outputs, benchmark plot
 
 ## Hardware Reference
 
-All completed benchmarks across Foundations, EpsilonLM, and Open Models were captured on a single Google Colab **`TPU v5e-1`** (`1` TensorCore, `4 × 128×128` MXUs, `128 MiB` VMEM, `17.2 GB` HBM / `15.75 GiB` usable, `820 GB/s` HBM bandwidth, `197 TFLOPS` `bf16`, ridge point `240.2 FLOPs/byte`).
+All completed benchmarks across Foundations, EpsilonLM, and Open Models were captured on a single **`TPU v5e-1`** (Colab & GCP Cloud TPU VM; `1` TensorCore, `4 × 128×128` MXUs, `128 MiB` VMEM, `17.2 GB` HBM / `15.75 GiB` usable, `820 GB/s` HBM bandwidth, `197 TFLOPS` `bf16`, ridge point `240.2 FLOPs/byte`). Scaling Up benchmarks were captured on GCP Cloud TPU **`v6e-1`** and **`v6e-4`** (Trillium).

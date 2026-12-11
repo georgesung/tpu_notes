@@ -21,6 +21,6 @@ Here we put everything from Foundations together to go from random weights to a 
 
 | Lesson | Topics | Run |
 |---|---|---|
-| [3. Static KV Cache & Decoding](03_inference_kv_cache.ipynb) | XLA-friendly static-shape KV cache (`lax.dynamic_update_slice`), exact logit parity, prefill (`319k tok/s`) vs. decode (`0.73 ms` @ `B=1` → `9,806 tok/s` @ `B=16`) roofline, GQA `2×` KV savings, and live top-p story generation | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/epsilonlm/03_inference_kv_cache.ipynb) |
+| [3. Static KV Cache & Decoding](03_inference_kv_cache.ipynb) | XLA-friendly static-shape KV cache (`lax.dynamic_update_slice`), exact logit parity, prefill (`437k tok/s`) vs. decode (`0.52 ms` @ `B=1` → `10,979 tok/s` @ `B=16`) roofline, GQA `2×` KV savings, and live top-p story generation (`1,147 tok/s`) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/epsilonlm/03_inference_kv_cache.ipynb) |
 
 : {tbl-colwidths="[30,56,14]"}

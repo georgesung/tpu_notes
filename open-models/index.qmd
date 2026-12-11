@@ -6,14 +6,14 @@ toc: false
 
 **Target Hardware:** Free Google Colab `TPU v5e-1` (`16 GB` HBM)
 
-Here we work with modern open-model architectures directly in pure JAX — loading and fine-tuning the real ungated **`allenai/olmicro-275m-base`** checkpoint (`safetensors`) in Part I, and benchmarking architecture-matched **`Gemma 4 E2B`** `int8` quantization, sliding-window KV caching, and `int8` QLoRA (standalone, no gated HF token required) in Part II.
+Here we load real, ungated open-weight checkpoints from Hugging Face (`allenai/olmicro-275m-base` and `google/gemma-4-E2B-it`, both Apache 2.0) directly into pure JAX — verifying multi-chunk PyTorch parity, running held-out full fine-tuning, and benchmarking `int8` weight-only quantization & QLoRA within a `16 GB` HBM budget.
 
 ## Part I — OLMicro-275M (Hybrid Recurrent + Attention)
 
 | Lesson | Topics | Run |
 |---|---|---|
-| [1. Loading OLMicro in Pure JAX](01_olmicro_pure_jax.ipynb) | Loading `allenai/olmicro-275m-base` (`192` tensors, `525.5 MB` `bf16`) straight from `safetensors`, full 10-layer pure-JAX forward pass & live generation (`0.99999` recurrent-vs-chunkwise parity), and `4.71×` KV-cache savings (`4.13×` faster decode) at `T = 8,192` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/open-models/01_olmicro_pure_jax.ipynb) |
-| [2. Full Fine-Tuning (SFT)](02_olmicro_sft.ipynb) | Chunkwise parallel (`C = 64`) linear attention (`15.0×` faster than sequential scan, `3.16×` faster than full attention), assistant-only SFT loss masking, and real `275.49M` full-parameter AdamW SFT in `4.66 GB` peak HBM (`20.7k tok/s`) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/open-models/02_olmicro_sft.ipynb) |
+| [1. Loading OLMicro in Pure JAX](01_olmicro_pure_jax.ipynb) | Loading `allenai/olmicro-275m-base` (`192` tensors, `525.5 MB` `bf16`) straight from `safetensors`, full 10-layer pure-JAX forward pass (`T = 256` multi-chunk `0.99938` parity & `253/256` argmax match vs. official HF PyTorch), and `4.44×` KV-cache savings (`3.32×` faster decode with `D_v = 256`) at `T = 8,192` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/open-models/01_olmicro_pure_jax.ipynb) |
+| [2. Full Fine-Tuning (SFT)](02_olmicro_sft.ipynb) | Chunkwise parallel (`C = 64`) linear attention (`15.0×` faster than sequential scan, `3.16×` faster than full attention), assistant-only SFT loss masking on `databricks-dolly-15k` with cosine LR + warmup, and real `275.49M` full-parameter AdamW SFT in `4.66 GB` peak HBM (held-out val loss `2.38 → 2.24`, `20.1k tok/s`) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/open-models/02_olmicro_sft.ipynb) |
 
 : {tbl-colwidths="[30,56,14]"}
 
@@ -21,7 +21,7 @@ Here we work with modern open-model architectures directly in pure JAX — loadi
 
 | Lesson | Topics | Run |
 |---|---|---|
-| [3. Quantized Inference (`int8`)](03_gemma4_quantized_inference.ipynb) | Per-channel weight-only `int8` (`W8A16`) across 35 Gemma 4 E2B layers (`2.00×` smaller HBM, `1.71×` faster decode, `0.99993` parity, flat latency `B = 1 → 32`) + static ring-buffer sliding-window (`W = 512`) KV cache (`4.71×` smaller at `32K`) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/open-models/03_gemma4_quantized_inference.ipynb) |
-| [4. LoRA Fine-Tuning on `v5e-1`](04_gemma4_lora.ipynb) | Full AdamW (`76.0 GB`, OOM) vs. `bf16` LoRA (`9.8 GB`) vs. `int8` QLoRA (`5.0 GB`), selective `argnums=0` differentiation (`8.98 GB` total peak HBM, `74.85 ms/step`), and zero-overhead weight merging (`0.0156` `bf16` diff) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/open-models/04_gemma4_lora.ipynb) |
+| [3. Quantized Inference (`int8`)](03_gemma4_quantized_inference.ipynb) | Loading all 35 real `google/gemma-4-E2B-it` text MLPs (`15` standard + `20` double-wide, `2.97 GB` `bf16` → `1.49 GB` `int8`, `1.82×` faster decode, `0.99988` real-weight parity, flat latency `B = 1 → 32`) + static ring-buffer sliding-window (`W = 512`) KV cache (`4.71×` smaller at `32K`) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/open-models/03_gemma4_quantized_inference.ipynb) |
+| [4. LoRA Fine-Tuning on `v5e-1`](04_gemma4_lora.ipynb) | Full AdamW (`76.0 GB`, OOM) vs. `bf16` LoRA (`9.8 GB`) vs. `int8` QLoRA (`5.0 GB`), selective `argnums=0` differentiation on all 35 real `Gemma 4 E2B` MLPs (`7.74 GB` total peak HBM, `23.86 ms/step`, loss `2.42 → 0.23`), and zero-overhead weight merging (`0.0313` `bf16` diff) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/open-models/04_gemma4_lora.ipynb) |
 
 : {tbl-colwidths="[30,56,14]"}
