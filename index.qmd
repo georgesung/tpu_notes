@@ -4,32 +4,65 @@ subtitle: "Hands-on Google TPU programming with JAX, XLA, and Pallas"
 toc: false
 ---
 
-A progressive series of self-contained Jupyter notebooks for learning Google TPU programming from first principles — starting with basic `bf16` matmuls and custom **Pallas** FlashAttention-2 kernels on a free **`TPU v5e-1`**, and expanding into pretraining EpsilonLM from scratch, running & fine-tuning open-weight models, and scaling across chips.
+A progressive series of self-contained Jupyter notebooks for learning Google TPU programming from first principles — starting with basic `bf16` matmuls and custom **Pallas** FlashAttention-2 kernels on a free **`TPU v5e-1`**, and expanding into pretraining **EpsilonLM** (a `63.5M`-parameter LLM built from scratch), running & fine-tuning open-weight Hugging Face models, and scaling across chips on **`TPU v6e`**.
 
-Every completed lesson includes captured **`TPU v5e-1`** outputs, benchmark plots, key-concept primers, and `💡` insights right below the code outputs. You can read them directly here or click **Open in Colab** on any lesson to run it live.
+Every lesson includes captured live TPU outputs (`v5e-1`, `v6e-1`, and `v6e-4`), benchmark plots, key-concept primers, and `💡` insights right below the code outputs. You can read them directly here or click **Open in Colab** on any lesson to run it live.
 
 ## Tracks
 
 | Track | Focus | Target Hardware | Status |
 |---|---|---|---|
-| [**Foundations**](foundations/index.qmd) | TPU hardware specs, roofline, XLA fusion, Transformer profiling, and Pallas FlashAttention-2 (Fwd + Bwd) | Free Colab `TPU v5e-1` | **Complete** (7 lessons) |
-| [**EpsilonLM**](epsilonlm/index.qmd) | Building, pretraining on real text (`TinyStories`), and serving a `63.5M` LLM with a static KV cache in pure JAX | Free Colab `TPU v5e-1` | **Complete** (3 lessons) |
-| [**Open Models**](open-models/index.qmd) | Pure-JAX inference, full SFT (`olmicro-275m-base`), `int8` quantization & QLoRA (`gemma-4-E2B-it`) | Free Colab `TPU v5e-1` | **Complete** (4 lessons) |
+| [**Foundations**](foundations/index.qmd) | TPU hardware specs, roofline, XLA fusion, Transformer profiling, and Pallas FlashAttention-2 (Fwd + Bwd) | `TPU v5e-1` | **Complete** (7 lessons) |
+| [**EpsilonLM**](epsilonlm/index.qmd) | Building, pretraining on real text (`TinyStories`), and serving a `63.5M` LLM with a static KV cache in pure JAX | `TPU v5e-1` | **Complete** (3 lessons) |
+| [**Open Models**](open-models/index.qmd) | Pure-JAX inference & held-out SFT (`olmicro-275m-base`), real-weight `int8` quantization & QLoRA (`gemma-4-E2B-it`) | `TPU v5e-1` | **Complete** (4 lessons) |
 | [**Scaling Up**](scaling-up/index.qmd) | Multi-chip SPMD sharding (`Mesh` / `shard_map`), `TPU v6e` (Trillium) benchmarks, and `fp8`/`int8` MXU matmuls | `TPU v6e-1` & `v6e-4` | **Complete** (3 lessons) |
 
 : {tbl-colwidths="[16,46,22,16]"}
 
-## Foundations Lessons (Live Now)
+## All Lessons (17)
+
+### Track 1 — [Foundations](foundations/index.qmd) (`TPU v5e-1`)
 
 | Lesson | Part | Topics | Run |
 |---|---|---|---|
 | [1. Hello TPU (`v5e-1`)](notebooks/01_hello_tpu.ipynb) | Part&nbsp;I | TPU device check, async dispatch, `bf16` vs. `fp32` precision ladder, 128×128 MXU padding, HBM bandwidth | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/notebooks/01_hello_tpu.ipynb) |
-| [2. Hardware Specs & Roofline](notebooks/02_tpu_specs_and_roofline.ipynb) | Part&nbsp;I | `get_tpu_info()`, analytical vs. XLA `cost_analysis()` FLOPs/byte, batch-size sweep, measured `v5e-1` Roofline plot | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/notebooks/02_tpu_specs_and_roofline.ipynb) |
+| [2. Hardware Specs & Roofline](notebooks/02_tpu_specs_and_roofline.ipynb) | Part&nbsp;I | `get_tpu_info()`, analytical vs. XLA `cost_analysis()` FLOPs/byte, `lax.scan` batch-size sweep, measured `v5e-1` Roofline plot | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/notebooks/02_tpu_specs_and_roofline.ipynb) |
 | [3. XLA Fusion & JAX Transforms](notebooks/03_xla_fusion_and_transforms.ipynb) | Part&nbsp;I | Eager vs. `@jax.jit` fusion (`5.4×`), HLO & `S(1)` VMEM DMA inspection, static shapes & bucketing, `vmap`, `value_and_grad`, `lax.scan` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/notebooks/03_xla_fusion_and_transforms.ipynb) |
 | [4. Transformer Training & Profiling](notebooks/04_transformer_training_and_profiling.ipynb) | Part&nbsp;II | Pure-JAX 6-layer Causal Transformer (`bf16` compute, `fp32` master weights + AdamW), `donate_argnums`, `jax.profiler` XPlane trace, MFU scaling | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/notebooks/04_transformer_training_and_profiling.ipynb) |
 | [5. Pallas TPU Kernels](notebooks/05_pallas_tpu_kernels.ipynb) | Part&nbsp;III | Custom Pallas kernels (`BlockSpec` + VMEM `Ref`s): fused `Add + SiLU`, 3D-grid tiled MXU matmul (90% of XLA), single-pass VMEM Row Softmax | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/notebooks/05_pallas_tpu_kernels.ipynb) |
-| [6. FlashAttention in Pallas](notebooks/06_pallas_flash_attention.ipynb) | Part&nbsp;III | Online softmax + tiled `Q @ K^T @ V` in VMEM (`0.0 MB` temp HBM), `T = 512 → 8192` scaling (`6.5×` faster / `124.2 TFLOPS` where Naive OOMs), causal block skipping (`7.8×`) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/notebooks/06_pallas_flash_attention.ipynb) |
+| [6. FlashAttention in Pallas](notebooks/06_pallas_flash_attention.ipynb) | Part&nbsp;III | Online softmax + tiled `Q @ K^T @ V` in VMEM (`0.0 MB` temp HBM), `T = 512 → 8192` scaling (`6.5×` faster / `124.2 TFLOPS` where Naive OOMs), causal block skipping (`7.8×` vs. Naive) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/notebooks/06_pallas_flash_attention.ipynb) |
 | [7. FlashAttention Backward & Training](notebooks/07_flash_attention_vjp_and_training.ipynb) | Part&nbsp;III | Two-kernel FlashAttention-2 backward (`dK/dV` + `dQ`) via `jax.custom_vjp`, `4.25×` faster Fwd+Bwd with `64×` less temp HBM, end-to-end `T = 2048` training (`1.93×` faster, `2.67×` less HBM) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/notebooks/07_flash_attention_vjp_and_training.ipynb) |
+
+: {tbl-colwidths="[30,9,47,14]"}
+
+### Track 2 — [EpsilonLM](epsilonlm/index.qmd) (`TPU v5e-1`)
+
+| Lesson | Part | Topics | Run |
+|---|---|---|---|
+| [1. Modern LLM Architecture](epsilonlm/01_modern_llm_architecture.ipynb) | Part&nbsp;I | RMSNorm, RoPE, SwiGLU, GQA (`H_q=4, H_kv=2`), tied MXU-aligned embeddings (`50,304`), Pallas FlashAttention-2 + GQA parity | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/epsilonlm/01_modern_llm_architecture.ipynb) |
+| [2. Pretraining on Real Text](epsilonlm/02_pretraining_epsilonlm.ipynb) | Part&nbsp;I | Zero-padding `TinyStories` packing (`17M` tokens), 40-step `jax.lax.scan` chunks (`167k tok/s`, `34.0%` MFU), val loss `10.83 → 1.70` in `97.6s` | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/epsilonlm/02_pretraining_epsilonlm.ipynb) |
+| [3. Static KV Cache & Decoding](epsilonlm/03_inference_kv_cache.ipynb) | Part&nbsp;II | Static-shape KV cache (`lax.dynamic_update_slice`), prefill (`437k tok/s`) vs. decode (`0.52 ms` @ `B=1` → `10,979 tok/s` @ `B=16`), GQA `2×` savings, live top-p generation (`1,147 tok/s`) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/epsilonlm/03_inference_kv_cache.ipynb) |
+
+: {tbl-colwidths="[30,9,47,14]"}
+
+### Track 3 — [Open Models](open-models/index.qmd) (`TPU v5e-1`)
+
+| Lesson | Part | Topics | Run |
+|---|---|---|---|
+| [1. Loading OLMicro in Pure JAX](open-models/01_olmicro_pure_jax.ipynb) | Part&nbsp;I | Real `allenai/olmicro-275m-base` (`192` tensors, `525.5 MB`), full 10-layer JAX forward pass (`T = 256` `0.99938` HF PyTorch parity), `4.44×` KV savings (`3.32×` faster decode) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/open-models/01_olmicro_pure_jax.ipynb) |
+| [2. Full Fine-Tuning (SFT)](open-models/02_olmicro_sft.ipynb) | Part&nbsp;I | Chunkwise parallel (`C = 64`) linear attention (`15.0×` speedup), assistant-only masked SFT on `databricks-dolly-15k` with cosine LR + held-out val loss (`2.38 → 2.24`) in `4.66 GB` peak HBM | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/open-models/02_olmicro_sft.ipynb) |
+| [3. Quantized Inference (`int8`)](open-models/03_gemma4_quantized_inference.ipynb) | Part&nbsp;II | Real `google/gemma-4-E2B-it` 35-layer text MLPs (`2.97 → 1.49 GB`, `1.82×` faster decode, `0.99988` parity) + ring-buffer sliding-window (`W = 512`) KV cache (`4.71×` saved at `32K`) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/open-models/03_gemma4_quantized_inference.ipynb) |
+| [4. LoRA Fine-Tuning on `v5e-1`](open-models/04_gemma4_lora.ipynb) | Part&nbsp;II | Full AdamW (`76.0 GB`) vs. `bf16` LoRA (`9.8 GB`) vs. `int8` QLoRA (`5.0 GB`), selective `argnums=0` QLoRA on all 35 real `Gemma 4 E2B` MLPs (`7.74 GB` peak HBM), zero-overhead merge | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/open-models/04_gemma4_lora.ipynb) |
+
+: {tbl-colwidths="[30,9,47,14]"}
+
+### Track 4 — [Scaling Up](scaling-up/index.qmd) (`TPU v6e-1` & `v6e-4`)
+
+| Lesson | Part | Topics | Run |
+|---|---|---|---|
+| [1. Multi-Chip SPMD Sharding](scaling-up/01_spmd_sharding.ipynb) | Part&nbsp;I | Live 4-chip `TPU v6e-4` (`125 GiB` HBM): ICI `all-reduce` (`54 GB/s`) & `all-gather` (`72.5 GB/s`), DP (`2.55 PFLOPS`, `3.47×`) vs. FSDP vs. Megatron TP, explicit `shard_map` (`33%` faster than GSPMD) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/scaling-up/01_spmd_sharding.ipynb) |
+| [2. TPU v6e (Trillium) vs. v5e](scaling-up/02_v6e_trillium.ipynb) | Part&nbsp;I | Live `v6e-1` vs. `v5e-1` Roofline (`1,199 GB/s` HBM, `588.7 TFLOPS` `bf16`, ridge shift `240 → 574 FLOPs/byte`), `256`-alignment step, `3.06×` Pallas FlashAttention speedup | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/scaling-up/02_v6e_trillium.ipynb) |
+| [3. FP8 & INT8 MXU Matmuls](scaling-up/03_quantized_mxu_matmuls.ipynb) | Part&nbsp;I | Native `int8` (`894.3 TOPS`, `1.47×` vs. `bf16`) vs. `fp8_e5m2` (`639.4 TOPS`) vs. `fp8_e4m3fn` on Trillium, dynamic `W8A8` overhead, `1×–50×` outlier accuracy crossover | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/georgesung/tpu_notes/blob/main/scaling-up/03_quantized_mxu_matmuls.ipynb) |
 
 : {tbl-colwidths="[30,9,47,14]"}
 
