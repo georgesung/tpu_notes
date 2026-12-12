@@ -164,6 +164,18 @@ format:
             li.appendChild(a);
             tocActionsList.appendChild(li);
           }
+          const homeSourceLink = document.querySelector('.nav-footer-center .toc-actions a.toc-action[href$="/blob/main/index.qmd"]');
+          if (homeSourceLink) {
+            const footerCenter = homeSourceLink.closest('.nav-footer-center');
+            const div = document.createElement('div');
+            div.className = 'ai-exports';
+            div.innerHTML =
+              'AI-friendly exports: ' +
+              '<a href="tpu_notes.md" target="_blank" rel="noopener noreferrer"><i class="bi bi-markdown"></i> Single Markdown</a>' +
+              ' · ' +
+              '<a href="tpu_notes.zip" download><i class="bi bi-file-earmark-zip"></i> Folder Tree (.zip)</a>';
+            footerCenter.appendChild(div);
+          }
           document.querySelectorAll('a[href^="http"]').forEach(a => {
             if (a.hostname !== window.location.hostname) {
               a.target = "_blank";
