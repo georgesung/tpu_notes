@@ -27,7 +27,7 @@ website:
   search: true
 
   page-footer:
-    left: "© 2026 [Jou-ching Sung](https://georgesung.com){target='_blank' rel='noopener'}"
+    left: "© 2026 [Jou-ching (George) Sung](https://georgesung.com){target='_blank' rel='noopener'}"
     right: "[GitHub](https://github.com/georgesung/tpu_notes){target='_blank' rel='noopener'}"
 
   navbar:
