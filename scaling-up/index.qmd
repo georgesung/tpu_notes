@@ -1,6 +1,7 @@
 ---
 title: "Scaling Up"
 subtitle: "Multi-chip SPMD sharding, TPU v6e (Trillium), and low-precision MXU kernels"
+description: "3 live Google Cloud TPU v6e (Trillium) lessons: 4-chip SPMD sharding (DP, FSDP, Megatron TP via shard_map), v6e-1 vs v5e-1 roofline & Pallas FlashAttention benchmarks, and native int8/fp8 MXU matmuls."
 toc: false
 ---
 

@@ -1,0 +1,45 @@
+# TPU Notes
+
+> A progressive 17-lesson curriculum of self-contained Jupyter notebooks for learning Google TPU programming in pure JAX, XLA, and Pallas — with captured live outputs on TPU v5e-1, v6e-1, and v6e-4.
+
+Author: Jou-ching (George) Sung (https://georgesung.com)
+Site: https://tpu-notes.georgesung.com/
+Source: https://github.com/georgesung/tpu_notes
+
+## Complete AI-Friendly Exports
+
+- [Full Single-File Markdown Dump (tpu_notes.md)](https://tpu-notes.georgesung.com/tpu_notes.md): All 22 pages (overview, 4 track indexes, and 17 lessons with code, captured TPU outputs, and insights) in one flat Markdown file.
+- [Organized Markdown Folder ZIP (tpu_notes.zip)](https://tpu-notes.georgesung.com/tpu_notes.zip): All 22 Markdown files organized by track (`foundations/`, `epsilonlm/`, `open-models/`, `scaling-up/`) with rewritten relative `.md` links.
+
+## Track 1: Foundations (TPU v5e-1)
+
+- [Foundations Overview](https://tpu-notes.georgesung.com/foundations/)
+- [1. Hello TPU (v5e-1)](https://tpu-notes.georgesung.com/notebooks/01_hello_tpu.html): Async dispatch, bf16 vs fp32 precision ladder, 128x128 MXU padding, HBM bandwidth.
+- [2. Hardware Specs & Roofline](https://tpu-notes.georgesung.com/notebooks/02_tpu_specs_and_roofline.html): `get_tpu_info()`, XLA `cost_analysis()`, `lax.scan` batch sweep, live v5e-1 Roofline plot.
+- [3. XLA Fusion & JAX Transforms](https://tpu-notes.georgesung.com/notebooks/03_xla_fusion_and_transforms.html): `@jax.jit` fusion (5.4x), HLO & VMEM DMA inspection, static shapes, `vmap`, `value_and_grad`, `lax.scan`.
+- [4. Transformer Training & Profiling](https://tpu-notes.georgesung.com/notebooks/04_transformer_training_and_profiling.html): Pure-JAX 6-layer Transformer, `donate_argnums`, `jax.profiler` XPlane trace, MFU scaling.
+- [5. Pallas TPU Kernels](https://tpu-notes.georgesung.com/notebooks/05_pallas_tpu_kernels.html): `BlockSpec` & VMEM `Ref`s, fused Add+SiLU, 3D-grid tiled MXU matmul, single-pass VMEM Row Softmax.
+- [6. FlashAttention in Pallas](https://tpu-notes.georgesung.com/notebooks/06_pallas_flash_attention.html): Online softmax + tiled `Q @ K^T @ V` in VMEM (0 MB temp HBM), T=512 to 8192 scaling, causal block skipping.
+- [7. FlashAttention Backward & Training](https://tpu-notes.georgesung.com/notebooks/07_flash_attention_vjp_and_training.html): Two-kernel backward (`dK/dV` + `dQ`) via `jax.custom_vjp`, end-to-end T=2048 training.
+
+## Track 2: EpsilonLM (63.5M LLM from Scratch on TPU v5e-1)
+
+- [EpsilonLM Overview](https://tpu-notes.georgesung.com/epsilonlm/)
+- [1. Modern LLM Architecture](https://tpu-notes.georgesung.com/epsilonlm/01_modern_llm_architecture.html): RMSNorm, RoPE, SwiGLU, GQA, MXU-aligned embeddings, Pallas FlashAttention-2 + GQA parity.
+- [2. Pretraining on Real Text](https://tpu-notes.georgesung.com/epsilonlm/02_pretraining_epsilonlm.html): TinyStories zero-padding packing, 40-step `lax.scan` chunks (167k tok/s, 34% MFU), val loss 10.83 to 1.70 in 97.6s.
+- [3. Static KV Cache & Decoding](https://tpu-notes.georgesung.com/epsilonlm/03_inference_kv_cache.html): Static KV cache via `lax.dynamic_update_slice`, prefill vs decode benchmarks, live top-p generation.
+
+## Track 3: Open Models (OLMicro-275M & Gemma 4 E2B on TPU v5e-1)
+
+- [Open Models Overview](https://tpu-notes.georgesung.com/open-models/)
+- [1. Loading OLMicro in Pure JAX](https://tpu-notes.georgesung.com/open-models/01_olmicro_pure_jax.html): Real `allenai/olmicro-275m-base` safetensors, 10-layer 4:1 Gated DeltaNet + attention forward pass, T=256 HF PyTorch parity.
+- [2. Full Fine-Tuning (SFT)](https://tpu-notes.georgesung.com/open-models/02_olmicro_sft.html): Chunkwise parallel DeltaNet (15x faster), `databricks-dolly-15k` SFT with cosine LR and held-out val loss in 4.66 GB HBM.
+- [3. Quantized Inference (int8)](https://tpu-notes.georgesung.com/open-models/03_gemma4_quantized_inference.html): All 35 real `google/gemma-4-E2B-it` text MLPs in W8A16 `int8` (1.82x faster MLP decode) + ring-buffer sliding-window KV cache.
+- [4. LoRA Fine-Tuning on v5e-1](https://tpu-notes.georgesung.com/open-models/04_gemma4_lora.html): Full AdamW vs LoRA vs QLoRA HBM budgets, selective `argnums=0` QLoRA on 35 real Gemma 4 MLPs in 7.74 GB HBM, zero-overhead merge.
+
+## Track 4: Scaling Up (TPU v6e-1 & v6e-4 Trillium)
+
+- [Scaling Up Overview](https://tpu-notes.georgesung.com/scaling-up/)
+- [1. Multi-Chip SPMD Sharding](https://tpu-notes.georgesung.com/scaling-up/01_spmd_sharding.html): Live 4-chip TPU v6e-4 ICI collectives, DP (2.55 PFLOPS), FSDP, Megatron TP, explicit `shard_map` vs GSPMD.
+- [2. TPU v6e (Trillium) vs. v5e](https://tpu-notes.georgesung.com/scaling-up/02_v6e_trillium.html): Live v6e-1 vs v5e-1 Roofline, 256x256 MXU alignment, Pallas FlashAttention tile retuning (3.06x).
+- [3. FP8 & INT8 MXU Matmuls](https://tpu-notes.georgesung.com/scaling-up/03_quantized_mxu_matmuls.html): Native `int8` (894.3 TOPS), `fp8_e5m2`, `fp8_e4m3fn` on Trillium, dynamic W8A8 overhead, INT8 vs FP8 outlier crossover.

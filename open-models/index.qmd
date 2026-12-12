@@ -1,6 +1,7 @@
 ---
 title: "Open Models"
 subtitle: "Pure-JAX inference, SFT, quantization, and QLoRA for OLMicro-275M & Gemma 4 E2B on TPU v5e-1"
+description: "4 pure-JAX lessons running real Hugging Face checkpoints on TPU v5e-1: OLMicro-275M Gated DeltaNet parity & held-out SFT, plus Gemma 4 E2B int8 quantized inference and 35-layer QLoRA."
 toc: false
 ---
 

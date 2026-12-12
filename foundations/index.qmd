@@ -1,6 +1,7 @@
 ---
 title: "Foundations"
 subtitle: "From first bf16 matmuls on TPU v5e-1 to custom Pallas FlashAttention-2 kernels"
+description: "7 hands-on JAX & Pallas lessons on Google TPU v5e-1: bf16 precision, hardware specs & roofline model, XLA fusion, Transformer profiling, Pallas kernels, and FlashAttention-2 forward & backward."
 toc: false
 ---
 

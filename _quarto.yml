@@ -1,6 +1,11 @@
 project:
   type: website
   output-dir: _site
+  resources:
+    - og-image.png
+    - llms.txt
+  post-render:
+    - python3 scripts/inject_seo_meta.py
   render:
     - index.qmd
     - foundations/*.qmd
@@ -20,7 +25,12 @@ website:
   site-url: https://tpu-notes.georgesung.com
   google-analytics: "G-JBMPXGG0W6"
   favicon: favicon.svg
-  description: "Hands-on notebooks for learning Google TPU programming with JAX, XLA, and Pallas."
+  image: og-image.png
+  description: "Hands-on Google TPU programming notebooks with JAX, XLA, and Pallas — from v5e-1 basics and FlashAttention-2 to LLM pretraining, OLMicro, Gemma 4, and v6e Trillium."
+  open-graph: true
+  twitter-card:
+    card-style: summary_large_image
+    image: og-image.png
   repo-url: https://github.com/georgesung/tpu_notes
   repo-actions: [source]
   page-navigation: true
@@ -131,6 +141,7 @@ website:
 
 format:
   html:
+    canonical-url: true
     theme:
       light: cosmo
       dark: darkly

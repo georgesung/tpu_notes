@@ -1,6 +1,7 @@
 ---
 title: "EpsilonLM"
 subtitle: "Building, pretraining, and serving a 63.5M LLM from scratch on TPU v5e-1"
+description: "3 pure-JAX lessons building, pretraining on TinyStories (167k tok/s), and serving EpsilonLM-64M (RMSNorm, RoPE, SwiGLU, GQA, Pallas FlashAttention-2, static KV cache) on a free TPU v5e-1."
 toc: false
 ---
 

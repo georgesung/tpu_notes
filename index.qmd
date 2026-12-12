@@ -1,7 +1,33 @@
 ---
 title: "TPU Notes"
+pagetitle: "Hands-On Google TPU Programming with JAX, XLA & Pallas"
 subtitle: "Hands-on Google TPU programming with JAX, XLA, and Pallas"
+description: "17 free hands-on Jupyter notebooks for Google TPU programming in pure JAX, XLA, and Pallas: v5e-1 roofline, FlashAttention-2, LLM pretraining, OLMicro, Gemma 4 QLoRA, and multi-chip v6e Trillium."
 toc: false
+include-in-header:
+  text: |
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": "TPU Notes",
+      "description": "A progressive 17-lesson series of self-contained Jupyter notebooks for learning Google TPU programming in pure JAX, XLA, and Pallas — from TPU v5e-1 basics and custom Pallas FlashAttention-2 kernels to LLM pretraining, open-weight Hugging Face models, and multi-chip TPU v6e Trillium.",
+      "url": "https://tpu-notes.georgesung.com/",
+      "image": "https://tpu-notes.georgesung.com/og-image.png",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "author": {
+        "@type": "Person",
+        "name": "Jou-ching (George) Sung",
+        "url": "https://georgesung.com"
+      },
+      "provider": {
+        "@type": "Person",
+        "name": "Jou-ching (George) Sung",
+        "url": "https://georgesung.com"
+      }
+    }
+    </script>
 ---
 
 A progressive series of self-contained Jupyter notebooks for learning Google TPU programming from first principles — starting with basic `bf16` matmuls and custom **Pallas** FlashAttention-2 kernels on a free **`TPU v5e-1`**, and expanding into pretraining **EpsilonLM** (a `63.5M`-parameter LLM built from scratch), running & fine-tuning open-weight Hugging Face models, and scaling across chips on **`TPU v6e`**.
